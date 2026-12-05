@@ -1,0 +1,31 @@
+name: Extended S-box metrics
+on:
+  push:
+    branches: [feature/extended-sbox-metrics]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-metrics.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/validar_sboxes_literatura.py
+      - run: python scripts/evaluate_all_sboxes.py
+      - run: jupyter nbconvert --to html --execute eda_extended_metrics.ipynb --output-dir results/extended --ExecutePreprocessor.timeout=600
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-sbox-metrics
+          path: results/extended/
