@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exporta una S-Box publicada al formato admitido por sboxes.loader.load."""
+"""Exporta una S-Box publicada al formato admitido por evaluation.loader.load."""
 import argparse
 import json
 from pathlib import Path
@@ -41,6 +41,9 @@ def main() -> None:
         "output_size": n,
         "table": [hex(x) for x in box['sbox']],
     }
+    a.output = a.output.resolve()
+    if not a.output.is_relative_to(ROOT / "data"):
+        p.error("El archivo destino debe quedar dentro de data/")
     if a.output.exists():
         p.error(f"Archivo destino ya existe: {a.output}")
     a.output.parent.mkdir(parents=True, exist_ok=True)

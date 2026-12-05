@@ -1,6 +1,6 @@
 # Próxima etapa en Codex — integración de benchmarks al evaluador existente
 
-Trabaja **en el repositorio existente** `S-Boxes-Optimization/evaluation_sboxes`, sin crear repositorios ni alterar las carpetas históricas. Inspecciona primero `git status`, `sboxes/loader.py`, `sboxes/sbox.py`, `evaluation/` y `data/literature_sboxes/`.
+Trabaja **en el repositorio existente** `S-Boxes-Optimization/evaluation_sboxes`, sin crear repositorios ni alterar las carpetas históricas. Inspecciona primero `git status`, `evaluation/loader.py`, `evaluation/sbox.py`, `evaluation/` y `data/literature_sboxes/`.
 
 ## Objetivo
 

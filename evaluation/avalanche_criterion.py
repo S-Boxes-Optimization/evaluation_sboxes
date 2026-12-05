@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 import numpy as np
 import matplotlib.pyplot as plt
 from tabulate import tabulate
-from sboxes.loader import load as load_sbox
-from sboxes.sbox import SBox  # Para anotaciones de tipo
+from evaluation.loader import load as load_sbox
+from evaluation.sbox import SBox  # Para anotaciones de tipo
 
 
 def avalanche_criterion(sbox: SBox, detail: bool = False):
@@ -115,7 +115,7 @@ class IdentitySBox:
 if __name__ == "__main__":
     # Ejemplo con ASCON S-Box
     print("=== Avalanche Criterion con ASCON S-Box ===")
-    sbox_demo = load_sbox("sboxes/data/ascon.json")
+    sbox_demo = load_sbox("data/clasics/ascon.json")
     print_avalanche_summary(sbox_demo)
     print("\nMatriz SAC completa:")
     plot_avalanche_matrix(sbox_demo)

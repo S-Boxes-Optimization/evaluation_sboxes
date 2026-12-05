@@ -22,7 +22,7 @@ python scripts/exportar_sbox_literatura.py --list
 python scripts/exportar_sbox_literatura.py zhu2020_adaptive_ga --output /tmp/zhu2020.json
 ```
 
-En Windows puedes usar `--output zhu2020.json`. El archivo exportado es compatible con `sboxes/loader.py`: `name`, `input_size`, `output_size` y `table` en hexadecimal. El JSON maestro mantiene **números enteros** para procesar en Python sin conversiones innecesarias.
+En Windows puedes usar `--output data/literature_sboxes/8x8/exports/zhu2020.json`. El archivo exportado es compatible con `evaluation/loader.py`: `name`, `input_size`, `output_size` y `table` en hexadecimal. El JSON maestro mantiene **números enteros** para procesar en Python sin conversiones innecesarias.
 
 Los verificadores comprueban longitud, rango, unicidad, referencias y SHA-256; esto **no acredita** que la transcripción de cada tabla coincida con el artículo original. Antes de publicar comparaciones, cotejar las tablas de origen secundario con las fuentes primarias y recalcular métricas con definiciones homogéneas. No reemplazar resultados históricos ni las implementaciones existentes de `evaluation/`.
 

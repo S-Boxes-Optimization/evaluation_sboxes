@@ -1,5 +1,5 @@
 import numpy as np
-from sboxes import SBox
+from evaluation.sbox import SBox
 
 # Boomerang Conectivity Table (BCT)
 from typing import List

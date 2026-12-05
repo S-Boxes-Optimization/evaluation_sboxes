@@ -8,7 +8,7 @@ para un conjunto de S-Boxes definido en la lista `sboxes_to_test`.
 import matplotlib.pyplot as plt
 from tabulate import tabulate
 
-from sboxes.loader import load as load_sbox
+from evaluation.loader import load as load_sbox
 from evaluation.markov_chains.basic_markov_chain import DifferentialMarkovChain, create_transition_matrix, create_transition_matrix_from_sbox
 from evaluation.identity_sbox import IdentitySBox
 
@@ -452,10 +452,10 @@ def compare_with_altair(specs, r_values=None, log_scale: bool = False):
 def main():
     # Lista de S-Boxes a probar
     sboxes_to_test = [
-        ('ASCON', load_sbox('sboxes/data/ascon.json')),
+        ('ASCON', load_sbox('data/clasics/ascon.json')),
         ('Identity 4x4', IdentitySBox(4)),
-        ('5x5-A', load_sbox('sboxes/data/nuestro 5.json')),
-        #('5x5-B', load_sbox('sboxes/custom_sbox_b.json'))
+        ('5x5-A (v1)', load_sbox('data/selected_sboxes/5x5/nuestro 5.v1.json')),
+
     ]
 
     for name, sbox in sboxes_to_test:
@@ -463,11 +463,11 @@ def main():
 
 
 if __name__ == "__main__":
-    from sboxes.loader import load as load_sbox
+    from evaluation.loader import load as load_sbox
     from evaluation.identity_sbox import IdentitySBox
 
     # Prueba con ASCON
-    ascon = load_sbox("sboxes/ascon.json")
+    ascon = load_sbox("data/clasics/ascon.json")
     test_tv_distance(ascon)
     test_max_probability(ascon)
 
