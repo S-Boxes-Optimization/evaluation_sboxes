@@ -1,46 +1,24 @@
+"""Boomerang connectivity for square bijective S-boxes (NumPy, exact counts)."""
 import numpy as np
-from evaluation.sbox import SBox
 
-# Boomerang Conectivity Table (BCT)
-from typing import List
+def bct(S):
+    values = [int(v, 0) if isinstance(v, str) else int(v) for v in S]
+    N = len(values)
+    if N < 2 or N & (N-1):
+        raise ValueError("Table length must be a power of two >= 2")
+    if sorted(values) != list(range(N)):
+        raise ValueError("BCT requires a permutation")
+    s = np.asarray(values, dtype=np.int64)
+    x = np.arange(N, dtype=np.int64)
+    inv = np.argsort(s)
+    shifted = inv[s[None, :] ^ x[:, None]]
+    return np.stack([np.count_nonzero((shifted ^ shifted[:, x ^ a]) == a, axis=1)
+                     for a in x]).astype(np.int64)
 
-def bct(S: List[int]) -> List[List[int]]:
-    """
-    Calcula la Boomerang Connectivity Table (BCT) de una permutación S sobre F_2^n.
-
-    Parametros
-    S : list[int] s-box.
-
-    Retorna
-    beta : list[list[int]] Matriz de tamaño N x N donde beta[a][b] = β_S(a,b).
-    """
-    N = len(S)
-    # Verificación: N debe ser potencia de 2
-    if N & (N - 1) != 0:
-        raise ValueError("La longitud de S debe ser una potencia de 2.")
-    # Verificación: S debe ser permutación
-    if sorted(S) != list(range(N)):
-        raise ValueError("S debe ser una permutación de 0..N-1.")
-
-    # Inversa de S
-    S_inv = [0]*N
-    for x, y in enumerate(S):
-        S_inv[y] = x
-
-    # Construir la BCT
-    beta = [[0]*N for _ in range(N)]
-    for a in range(N):
-        for b in range(N):
-            cnt = 0
-            for x in range(N):
-                lhs = S_inv[S[x] ^ b] ^ S_inv[S[x ^ a] ^ b]
-                if lhs == a:
-                    cnt += 1
-            beta[a][b] = cnt
-    return beta
-
-
-def get_bct(sbox: SBox) -> np.ndarray:
-    if sbox.input_size != sbox.output_size:
-        raise ValueError("El sbox dee ser biyectivo.")
+def get_bct(sbox):
+    if sbox.input_size != sbox.output_size or len(sbox.table) != 1 << sbox.input_size:
+        raise ValueError("BCT requires a square permutation with matching dimensions")
     return bct(sbox.table)
+
+def boomerang_uniformity(sbox):
+    return int(get_bct(sbox)[1:, 1:].max())

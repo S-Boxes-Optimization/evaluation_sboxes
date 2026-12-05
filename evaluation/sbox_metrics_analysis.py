@@ -15,31 +15,11 @@ from evaluation.linearity         import evaluate
 from evaluation.loader                import load as load_sbox
 
 
+from evaluation.extended_metrics import evaluate_sbox
+
+
 def get_metrics(specs: list[dict]) -> pd.DataFrame:
-    """
-    Calcula métricas básicas para un conjunto de S-Boxes.
-    """
-    metrics = []
-    for i, spec in enumerate(specs):
-        sbox = spec['sbox']
-        ddt_matrix       = get_ddt(sbox)
-        max_ddt_ex0      = np.max(ddt_matrix[1:])      # ignoramos dx=0
-        uniformity       = max_ddt_ex0
-        fixed_points     = fixed_ponts(sbox, detail=True)[1]
-        non_lin          = evaluate(sbox)
-        avg_sac,_,stds,max_std = avalanche_criterion(sbox)
-
-        metrics.append({
-            'name':           spec['name'],
-            'uniformity':     uniformity,
-            'max_ddt':        np.max(ddt_matrix),
-            'fixed_points':   fixed_points,
-            'non_linearity':  non_lin,
-            'avg_sac':        avg_sac,
-            'max_std_sac':    max_std
-        })
-
-    return pd.DataFrame(metrics)
+    return pd.DataFrame([evaluate_sbox(spec["sbox"]) | {"name": spec["name"]} for spec in specs])
 
 
 def plot_metric_bars(df: pd.DataFrame,
