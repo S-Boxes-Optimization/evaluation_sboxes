@@ -27,6 +27,7 @@ Paths beginning with `data/` resolve from the repository root even when the curr
 
 - The obsolete unversioned 5x5 example in the Markov script now explicitly uses v1; the nonexistent v2 comment was removed.
 - The historical ASCON notebook referred to an absent aggregate JSON. It now reads the recorded best solutions in the existing 5x5 run files. This is a different sample; the old saved outputs are preserved and are not evidence of a rerun.
+- The two hard-coded FIDES example tables match historical entries 1 and 3 (zero-based among the 5x5 entries) and are now read from the legacy data file instead of being duplicated in notebook source.
 - Both FIDES notebooks now use the current evaluation modules and the moved historical variant file in place of missing external modules. Their old outputs were preserved. Mixing time is calculated using the existing iterative routine in those historical cells; the equivalence of the former external implementation has not been established.
 - No evaluation metric or objective function formula was changed. Notebook dependencies and execution still require a local environment; historical outputs were not regenerated.
 
