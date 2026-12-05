@@ -9,10 +9,10 @@ para diferentes S-Boxes usando tu implementación de cadenas de Markov.
 import matplotlib.pyplot as plt
 from tabulate import tabulate
 
-from sboxes.loader import load as load_sbox
+from evaluation.loader import load as load_sbox
 from evaluation.markov_chains.basic_markov_chain import create_transition_matrix, DifferentialMarkovChain
 from evaluation.graphics.all_test_markov_chains import test_tv_distance, test_max_probability
-from evaluation.avalanche_criterion import IdentitySBox
+from evaluation.identity_sbox import IdentitySBox
 
 
 def run_metrics_for_sbox(sbox, name, r_max=20):
@@ -22,15 +22,15 @@ def run_metrics_for_sbox(sbox, name, r_max=20):
     """
     print(f"\n=== Pruebas de métricas: {name} ===")
     # TV Distance
-    test_tv_distance(sbox, r_max=r_max)
+    test_tv_distance(sbox, r_values=range(1, r_max + 1))
     # Max Probability
-    test_max_probability(sbox, r_max=r_max)
+    test_max_probability(sbox, r_values=range(1, r_max + 1))
 
 
 def main():
     # Listado de S-Boxes a probar
     specs = [
-        {"name": "ASCON", "sbox": load_sbox("sboxes/ascon.json")},
+        {"name": "ASCON", "sbox": load_sbox("data/clasics/ascon.json")},
         {"name": "Identity 4x4", "sbox": IdentitySBox(4)},
     ]
 

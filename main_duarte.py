@@ -2,7 +2,7 @@ m# compare_relaxation_and_bounds.py
 
 import numpy as np
 import math
-from sboxes.loader import load as load_sbox
+from evaluation.loader import load as load_sbox
 from evaluation.uniformity import ddt
 from evaluation.markov_chains.basic_markov_chain import DifferentialMarkovChain, create_transition_matrix
 from evaluation.avalanche_criterion import avalanche_criterion
@@ -10,7 +10,7 @@ from evaluation.avalanche_criterion import avalanche_criterion
 
 import numpy as np
 import matplotlib.pyplot as plt
-from sboxes.loader import load as load_sbox
+from evaluation.loader import load as load_sbox
 from evaluation.uniformity import ddt
 from evaluation.markov_chains.basic_markov_chain import DifferentialMarkovChain
 from evaluation.avalanche_criterion import print_avalanche_summary, plot_avalanche_matrix, IdentitySBox
@@ -78,7 +78,7 @@ from evaluation.fixed_points import fixed_ponts
 
 def main():
     # Cargar ASCON
-    ascon = load_sbox("sboxes/data/proof.json")
+    ascon = load_sbox("data/clasics/proof.json")
 
     flag, counter = fixed_ponts(ascon, detail = True)
     
@@ -100,7 +100,7 @@ def main():
     test_sbox_markov(sbox_id)
     
     
-    ascon = load_sbox("sboxes/data/ascon.json")
+    ascon = load_sbox("data/clasics/ascon.json")
     print("=== Avalanche Criterion: ASCON ===")
     print_avalanche_summary(ascon)
     plot_avalanche_matrix(ascon)
@@ -116,14 +116,14 @@ def main():
 from evaluation.graphics.test_markov_chain import main as run_markov_tests
 from evaluation.graphics.all_test_markov_chains import main as run_markov_tests_all
 from evaluation.avalanche_criterion   import print_avalanche_summary, plot_avalanche_matrix
-from sboxes.loader                    import load as load_sbox
+from evaluation.loader                    import load as load_sbox
 from evaluation.identity_sbox         import IdentitySBox
 
 def main_markov():
     run_markov_tests_all()
     
     
-from sboxes.loader import load as load_sbox
+from evaluation.loader import load as load_sbox
 from evaluation.identity_sbox import IdentitySBox
 from evaluation.graphics.all_test_markov_chains import (
     compare_tv_distance,
@@ -136,9 +136,9 @@ def main_markov2():
     specs = [
         {
             'name': 'ASCON',
-            'table': load_sbox("sboxes/data/ascon.json").table.tolist(),
-            'n_in': load_sbox("sboxes/data/ascon.json").input_size,
-            'n_out': load_sbox("sboxes/data/ascon.json").output_size,
+            'table': load_sbox("data/clasics/ascon.json").table.tolist(),
+            'n_in': load_sbox("data/clasics/ascon.json").input_size,
+            'n_out': load_sbox("data/clasics/ascon.json").output_size,
             'color': 'blue'
         },
         {

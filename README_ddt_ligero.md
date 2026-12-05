@@ -11,14 +11,14 @@ Esta versi√≥n calcula la tabla diferencial (DDT) de una S-box y no depende de m√
 1. `ddt_ligero.py`
 2. (Opcional) `README_ddt_ligero.md`
 
-No necesitas copiar carpetas `evaluation/` ni `sboxes/`.
+No necesitas copiar carpetas `evaluation/`.
 
 ## Uso
 
 ### 1) Desde archivo JSON (como en este repo)
 
 ```bash
-python ddt_ligero.py --file sboxes/data/ascon.json
+python ddt_ligero.py --file data/clasics/ascon.json
 ```
 
 Admite:
@@ -40,6 +40,6 @@ python ddt_ligero.py --sbox "12,5,6,11,9,0,10,13,3,14,15,8,4,7,1,2"
 ### 3) Guardar en CSV
 
 ```bash
-python ddt_ligero.py --file sboxes/data/ascon.json --out ddt.csv
+python ddt_ligero.py --file data/clasics/ascon.json --out ddt.csv
 ```
 

@@ -7,7 +7,7 @@ Ubicado en evaluation/markov_chains/test_markov_chain.py
 import matplotlib.pyplot as plt
 from tabulate import tabulate
 
-from sboxes.loader import load as load_sbox
+from evaluation.loader import load as load_sbox
 from evaluation.markov_chains.basic_markov_chain import DifferentialMarkovChain, create_transition_matrix_from_sbox
 from evaluation.identity_sbox import IdentitySBox
 
@@ -52,7 +52,7 @@ def test_sbox_markov(sbox, epsilon=1e-4, r_values=None):
 def main():
     # ASCON
     print("=== Testing ASCON S-Box ===")
-    ascon = load_sbox("sboxes/data/ascon.json")
+    ascon = load_sbox("data/clasics/ascon.json")
     test_sbox_markov(ascon)
 
     # Identity 4x4

@@ -1,7 +1,7 @@
 # evaluation/fixed_points.py
 
 import numpy as np
-from sboxes import SBox
+from evaluation.sbox import SBox
 
 def fixed_ponts(sbox: SBox, square: bool = True, detail: bool = False):
     """

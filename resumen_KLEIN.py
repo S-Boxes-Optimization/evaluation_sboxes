@@ -5,7 +5,7 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 
-from sboxes.loader import load as load_sbox
+from evaluation.loader import load as load_sbox
 from evaluation.uniformity import get_ddt
 from evaluation.fixed_points import fixed_ponts
 from evaluation.linearity import evaluate

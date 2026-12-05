@@ -10,7 +10,7 @@ Soporta dos formas de entrada:
 2) Lista directa por CLI con --sbox.
 
 Ejemplos:
-  python ddt_ligero.py --file sboxes/data/ascon.json
+  python ddt_ligero.py --file data/clasics/ascon.json
   python ddt_ligero.py --sbox "[0xC, 0x5, 0x6, 0xB, 0x9, 0x0, 0xA, 0xD, 0x3, 0xE, 0xF, 0x8, 0x4, 0x7, 0x1, 0x2]"
   python ddt_ligero.py --sbox "12,5,6,11,9,0,10,13,3,14,15,8,4,7,1,2" --format csv --out ddt.csv
 """

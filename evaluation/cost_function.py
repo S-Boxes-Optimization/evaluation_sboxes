@@ -1,7 +1,7 @@
 import numpy as np
 #from numba import jit
 from evaluation import uniformity
-from sboxes import SBox
+from evaluation.sbox import SBox
 
 #@jit(nopython=True)
 def evaluate(table: np.ndarray = None, sbox: SBox = None, input_size: int = None, output_size: int = None) -> np.floating:

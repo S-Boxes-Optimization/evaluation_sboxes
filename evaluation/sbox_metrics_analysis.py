@@ -12,7 +12,7 @@ from evaluation.avalanche_criterion import avalanche_criterion
 from evaluation.fixed_points      import fixed_ponts
 from evaluation.uniformity         import get_ddt
 from evaluation.linearity         import evaluate
-from sboxes.loader                import load as load_sbox
+from evaluation.loader                import load as load_sbox
 
 
 def get_metrics(specs: list[dict]) -> pd.DataFrame:
@@ -106,7 +106,7 @@ if __name__ == "__main__":
     specs = []
     to_proof = ["ascon", "nuestro 5.v1", "nuestro 5.v2", "nuestro 5.v3"]
     for sbox_link in to_proof:
-        sbox = load_sbox(f"sboxes/data/{sbox_link}.json")
+        sbox = load_sbox(f"{sbox_link}.json")
         specs.append({
             'name': sbox_link,
             'table': sbox.table.tolist(),

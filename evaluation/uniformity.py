@@ -1,5 +1,5 @@
 import numpy as np
-from sboxes import SBox
+from evaluation.sbox import SBox
 
 def ddt(table, input_size: int, output_size: int):
     """
